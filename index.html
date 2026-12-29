@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Alicia's Kitchen | Good Food, Good Moments</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,25 +31,41 @@ body {
   color: var(--brown);
 }
 
+/* NAVIGATION */
+
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 8%;
+  padding: 18px 8%;
   background: var(--cream);
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
+/* AK LOGO */
+
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
 }
 
-.logo span {
-  color: var(--orange);
+.logo-mark {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brown);
+  color: var(--cream);
+  border: 2px solid var(--orange);
+  border-radius: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -2px;
 }
 
 .nav-links {
@@ -75,7 +92,14 @@ nav {
   border-radius: 4px;
   text-decoration: none;
   font-weight: 600;
+  transition: .3s;
 }
+
+.order-btn:hover {
+  background: var(--brown);
+}
+
+/* HERO */
 
 .hero {
   min-height: 620px;
@@ -120,6 +144,8 @@ nav {
   padding: 16px 30px;
 }
 
+/* GENERAL SECTIONS */
+
 section {
   padding: 90px 10%;
 }
@@ -139,6 +165,8 @@ section {
   color: var(--muted);
   line-height: 1.7;
 }
+
+/* MENU */
 
 .menu-grid {
   display: grid;
@@ -188,6 +216,8 @@ section {
   margin-top: 16px;
 }
 
+/* ABOUT */
+
 .about {
   background: #efe6da;
   display: grid;
@@ -215,6 +245,8 @@ section {
   margin-bottom: 20px;
 }
 
+/* GALLERY */
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -226,7 +258,14 @@ section {
   height: 250px;
   object-fit: cover;
   border-radius: 6px;
+  transition: .3s;
 }
+
+.gallery-grid img:hover {
+  transform: scale(1.02);
+}
+
+/* CONTACT */
 
 .contact {
   background: var(--brown);
@@ -254,6 +293,8 @@ section {
   margin-top: 15px;
 }
 
+/* FOOTER */
+
 footer {
   background: #211711;
   color: #cbbdb2;
@@ -267,6 +308,8 @@ footer strong {
   font-family: 'Playfair Display', serif;
   font-size: 20px;
 }
+
+/* RESPONSIVE DESIGN */
 
 @media(max-width: 800px) {
   nav {
@@ -305,8 +348,10 @@ footer strong {
     gap: 15px;
   }
 
-  .logo {
-    font-size: 23px;
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
   }
 
   .nav-links {
@@ -347,8 +392,12 @@ footer strong {
 <body>
 
 <!-- NAVIGATION -->
+
 <nav>
-  <div class="logo">Alicia's <span>Kitchen.</span></div>
+
+  <a href="#home" class="logo" aria-label="Alicia's Kitchen home">
+    <span class="logo-mark">AK</span>
+  </a>
 
   <ul class="nav-links">
     <li><a href="#home">Home</a></li>
@@ -358,11 +407,15 @@ footer strong {
   </ul>
 
   <a class="order-btn nav-order" href="#contact">Order Now</a>
+
 </nav>
 
 <!-- HERO -->
+
 <header class="hero" id="home">
+
   <div class="hero-content">
+
     <span class="eyebrow">Welcome to Alicia's Kitchen</span>
 
     <h1>Good Food.<br>Beautiful Moments.</h1>
@@ -373,21 +426,29 @@ footer strong {
     </p>
 
     <a href="#menu" class="order-btn">Explore Our Menu →</a>
+
   </div>
+
 </header>
 
 <!-- MENU -->
+
 <section id="menu">
+
   <div class="section-heading">
+
     <span class="eyebrow">Made with love</span>
+
     <h2>Our Popular Dishes</h2>
+
     <p>A taste of what makes Alicia's Kitchen special.</p>
+
   </div>
 
   <div class="menu-grid">
 
     <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Fresh salad">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Fresh garden salad">
       <div class="menu-info">
         <h3>Fresh Garden Salad</h3>
         <p>A refreshing mix of fresh vegetables and delicious dressing.</p>
@@ -396,7 +457,7 @@ footer strong {
     </div>
 
     <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80" alt="Rice meal">
+      <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80" alt="Special fried rice">
       <div class="menu-info">
         <h3>Special Fried Rice</h3>
         <p>Deliciously seasoned rice prepared with fresh ingredients.</p>
@@ -414,7 +475,7 @@ footer strong {
     </div>
 
     <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Pasta">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Creamy pasta">
       <div class="menu-info">
         <h3>Creamy Pasta</h3>
         <p>Rich, creamy pasta made for a satisfying experience.</p>
@@ -423,7 +484,7 @@ footer strong {
     </div>
 
     <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Special pizza">
       <div class="menu-info">
         <h3>Special Pizza</h3>
         <p>A delicious combination of toppings and melted cheese.</p>
@@ -441,14 +502,19 @@ footer strong {
     </div>
 
   </div>
+
 </section>
 
 <!-- ABOUT -->
+
 <section class="about" id="about">
+
   <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85" alt="Kitchen preparation">
 
   <div>
+
     <span class="eyebrow">Our Story</span>
+
     <h2>More Than Just A Meal</h2>
 
     <p>
@@ -467,29 +533,47 @@ footer strong {
       a meal with loved ones, there's always a place for you
       at Alicia's Kitchen.
     </p>
+
   </div>
+
 </section>
 
 <!-- GALLERY -->
+
 <section>
+
   <div class="section-heading">
+
     <span class="eyebrow">A feast for the eyes</span>
+
     <h2>From Our Kitchen</h2>
+
     <p>Good food deserves to be celebrated.</p>
+
   </div>
 
   <div class="gallery-grid">
+
     <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Delicious meal">
+
     <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80" alt="Fresh food">
+
     <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Healthy meal">
+
     <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Food platter">
+
     <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80" alt="Fresh ingredients">
+
     <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza">
+
   </div>
+
 </section>
 
 <!-- CONTACT -->
+
 <section class="contact" id="contact">
+
   <span class="eyebrow">We'd love to hear from you</span>
 
   <h2>Come Hungry, Leave Happy.</h2>
@@ -500,26 +584,38 @@ footer strong {
   </p>
 
   <div class="contact-details">
+
     <p>📍 Location: [Add Restaurant Location]</p>
+
     <p>📞 Phone: [Add Phone Number]</p>
+
     <p>🕒 Opening Hours: [Add Opening Hours]</p>
+
   </div>
 
   <a href="https://wa.me/256700000000"
      class="order-btn"
      target="_blank"
      rel="noopener">
+
      Order on WhatsApp →
+
   </a>
+
 </section>
 
 <!-- FOOTER -->
+
 <footer>
+
   <strong>Alicia's Kitchen.</strong>
+
   <p>Good Food. Beautiful Moments.</p>
+
   <p style="margin-top:15px;">
     © 2026 Alicia's Kitchen. All Rights Reserved.
   </p>
+
 </footer>
 
 </body>
