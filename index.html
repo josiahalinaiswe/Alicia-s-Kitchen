@@ -1,622 +1,184 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Alicia's Kitchen | Good Food, Good Moments</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alicia’s Kitchen</title>
+<meta name="description" content="Alicia’s Kitchen: home-cooked Ugandan food. See our menu, book a table or order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --cream: #faf6ef;
-  --brown: #30221c;
-  --orange: #b9633c;
-  --muted: #82766e;
-  --white: #ffffff;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--leaf:#14432f;--sun:#f6b71f;--chili:#c23b22;--rice:#fbfcf7;--ink:#1d2320}
+body{font:1.05rem/1.65 'Nunito Sans',sans-serif;background:var(--rice);color:var(--ink)}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:1rem}
+h2{font-size:2rem;margin-bottom:1.2rem}
+a{color:inherit}
+img{max-width:100%}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:1rem 6vw;background:var(--leaf);color:var(--rice);position:sticky;top:0;z-index:5}
+.logo{font:1.5rem 'Young Serif',serif;text-decoration:none}
+nav a{margin-left:1.4rem;text-decoration:none;padding-bottom:.2rem;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--sun)}
+#toggle{display:none}
+section{padding:3.5rem 6vw}
+.hero,.top{background:var(--leaf);color:var(--rice)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;min-height:75vh}
+.hero p{font-size:1.3rem;max-width:30rem;margin-bottom:1.8rem}
+.bigplate{justify-self:center;width:min(70vw,22rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:8rem;background:var(--rice);border:1.2rem solid var(--sun);box-shadow:0 0 0 .6rem var(--chili)}
+.page>section:first-child{border-bottom:14px solid transparent;border-image:repeating-linear-gradient(90deg,var(--sun) 0 24px,var(--chili) 24px 48px,var(--leaf) 48px 72px) 14}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--sun);padding:.75rem 1.5rem;border-radius:2rem;font:700 1rem 'Nunito Sans',sans-serif;text-decoration:none;cursor:pointer;margin:.25rem 0}
+.btn.alt{background:none;color:var(--rice)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2rem}
+.dish{display:flex;gap:1rem;align-items:center}
+.plate{flex:none;width:5.5rem;height:5.5rem;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;border:5px solid var(--sun);background:#fff}
+.dish b{color:var(--chili)}
+.band{background:var(--sun);text-align:center}
+.band .btn{background:var(--leaf);border-color:var(--leaf);color:var(--rice)}
+.prose{max-width:45rem}
+.prose p{margin-bottom:1.5rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1rem}
+figure{position:relative;aspect-ratio:4/3;background:var(--leaf);overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;bottom:0;left:0;background:var(--sun);color:var(--ink);padding:.3rem .9rem}
+form{max-width:32rem;display:grid;gap:1rem}
+label{display:grid;font-weight:700}
+input,textarea{font:inherit;padding:.6rem;border:2px solid var(--leaf);border-radius:.4rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+iframe{width:100%;min-height:20rem;border:0}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem;padding:3rem 6vw;background:var(--ink);color:var(--rice)}
+:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+@media(max-width:760px){
+.hero,.split{grid-template-columns:1fr}
+#toggle{display:block;background:var(--sun);border:0;padding:.4rem 1rem;border-radius:1rem}
+nav{display:none;width:100%}
+nav.open{display:grid}
+nav a{margin:.4rem 0}
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--brown);
-}
-
-/* NAVIGATION */
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 8%;
-  background: var(--cream);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-/* AK LOGO */
-
-.logo {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-}
-
-.logo-mark {
-  width: 55px;
-  height: 55px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--brown);
-  color: var(--cream);
-  border: 2px solid var(--orange);
-  border-radius: 8px;
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -2px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--brown);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.nav-links a:hover {
-  color: var(--orange);
-}
-
-.order-btn {
-  background: var(--orange);
-  color: white !important;
-  padding: 12px 23px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: .3s;
-}
-
-.order-btn:hover {
-  background: var(--brown);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  padding: 80px 10%;
-  background:
-    linear-gradient(90deg, rgba(30,20,15,.88), rgba(30,20,15,.25)),
-    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85') center/cover;
-  color: white;
-}
-
-.hero-content {
-  max-width: 650px;
-}
-
-.eyebrow {
-  color: #edb28f;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 7vw, 76px);
-  line-height: 1.1;
-  margin: 22px 0;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.8;
-  color: #eee3dc;
-  max-width: 480px;
-  margin-bottom: 35px;
-}
-
-.hero .order-btn {
-  display: inline-block;
-  padding: 16px 30px;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-  padding: 90px 10%;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  margin: 12px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-/* MENU */
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.menu-card {
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  transition: .3s;
-}
-
-.menu-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px #30221c15;
-}
-
-.menu-card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-}
-
-.menu-info {
-  padding: 22px;
-}
-
-.menu-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  margin-bottom: 9px;
-}
-
-.menu-info p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 45px;
-}
-
-.price {
-  color: var(--orange);
-  font-size: 18px;
-  font-weight: 700;
-  margin-top: 16px;
-}
-
-/* ABOUT */
-
-.about {
-  background: #efe6da;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.about img {
-  width: 100%;
-  height: 450px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.about h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  margin: 15px 0 20px;
-}
-
-.about p {
-  color: #71635a;
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
-
-/* GALLERY */
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 6px;
-  transition: .3s;
-}
-
-.gallery-grid img:hover {
-  transform: scale(1.02);
-}
-
-/* CONTACT */
-
-.contact {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-}
-
-.contact h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 43px;
-  margin: 15px 0;
-}
-
-.contact p {
-  color: #d1c2b8;
-  line-height: 2;
-}
-
-.contact-details {
-  margin: 30px 0;
-}
-
-.contact .order-btn {
-  display: inline-block;
-  margin-top: 15px;
-}
-
-/* FOOTER */
-
-footer {
-  background: #211711;
-  color: #cbbdb2;
-  padding: 30px 10%;
-  text-align: center;
-  font-size: 13px;
-}
-
-footer strong {
-  color: white;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media(max-width: 800px) {
-  nav {
-    padding: 18px 5%;
-  }
-
-  .nav-links {
-    gap: 13px;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  .nav-order {
-    display: none;
-  }
-
-  section {
-    padding: 65px 6%;
-  }
-
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-}
-
-@media(max-width: 520px) {
-  nav {
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .logo-mark {
-    width: 48px;
-    height: 48px;
-    font-size: 22px;
-  }
-
-  .nav-links {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .hero {
-    min-height: 540px;
-    padding: 60px 7%;
-  }
-
-  .hero h1 {
-    font-size: 48px;
-  }
-
-  .menu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gallery-grid img {
-    height: 170px;
-  }
-
-  .section-heading h2,
-  .about h2,
-  .contact h2 {
-    font-size: 34px;
-  }
-}
+.page{display:none}
+.page.show{display:block}
 </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
-<nav>
-
-  <a href="#home" class="logo" aria-label="Alicia's Kitchen home">
-    <span class="logo-mark">AK</span>
-  </a>
-
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#menu">Our Menu</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-
-  <a class="order-btn nav-order" href="#contact">Order Now</a>
-
-</nav>
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-
-  <div class="hero-content">
-
-    <span class="eyebrow">Welcome to Alicia's Kitchen</span>
-
-    <h1>Good Food.<br>Beautiful Moments.</h1>
-
-    <p>
-      Discover delicious meals, freshly prepared with love.
-      At Alicia's Kitchen, every meal is an experience worth enjoying.
-    </p>
-
-    <a href="#menu" class="order-btn">Explore Our Menu →</a>
-
-  </div>
-
+<header>
+<a class="logo" href="#home">Alicia’s Kitchen</a>
+<button id="toggle" aria-expanded="false">Menu</button>
+<nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reservations">Reservations</a><a href="#contact">Contact</a></nav>
 </header>
+<main>
+
+<!-- HOME -->
+<div class="page" id="p-index">
+<section class="hero">
+<div><h1>Come hungry. Leave like family.</h1>
+<p>Slow-steamed matooke, rich sauces and hot chapati, cooked fresh every day.</p>
+<a class="btn" href="#menu">See the menu</a> <a class="btn alt" href="#reservations">Book a table</a></div>
+<div class="bigplate" aria-hidden="true">🍲</div>
+</section>
+<section><h2>Favourites</h2><div class="grid">
+<article class="dish"><span class="plate">🍌</span><div><h3>Luwombo</h3><p>Chicken steamed in banana leaves.</p><b>UGX 25,000</b></div></article>
+<article class="dish"><span class="plate">🫓</span><div><h3>Rolex</h3><p>Eggs and vegetables rolled in chapati.</p><b>UGX 6,000</b></div></article>
+<article class="dish"><span class="plate">🐟</span><div><h3>Whole tilapia</h3><p>Fried and served with chips.</p><b>UGX 30,000</b></div></article>
+</div></section>
+<section class="band"><h2>Hungry at home?</h2><p>Send us your order and pick it up hot.</p><a class="btn" data-wa="Hello, I would like to order:">Order on WhatsApp</a></section>
+</div>
 
 <!-- MENU -->
-
-<section id="menu">
-
-  <div class="section-heading">
-
-    <span class="eyebrow">Made with love</span>
-
-    <h2>Our Popular Dishes</h2>
-
-    <p>A taste of what makes Alicia's Kitchen special.</p>
-
-  </div>
-
-  <div class="menu-grid">
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Fresh garden salad">
-      <div class="menu-info">
-        <h3>Fresh Garden Salad</h3>
-        <p>A refreshing mix of fresh vegetables and delicious dressing.</p>
-        <div class="price">UGX 15,000</div>
-      </div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80" alt="Special fried rice">
-      <div class="menu-info">
-        <h3>Special Fried Rice</h3>
-        <p>Deliciously seasoned rice prepared with fresh ingredients.</p>
-        <div class="price">UGX 18,000</div>
-      </div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=80" alt="Grilled chicken">
-      <div class="menu-info">
-        <h3>Grilled Chicken</h3>
-        <p>Tender, juicy chicken grilled to perfection.</p>
-        <div class="price">UGX 25,000</div>
-      </div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Creamy pasta">
-      <div class="menu-info">
-        <h3>Creamy Pasta</h3>
-        <p>Rich, creamy pasta made for a satisfying experience.</p>
-        <div class="price">UGX 20,000</div>
-      </div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Special pizza">
-      <div class="menu-info">
-        <h3>Special Pizza</h3>
-        <p>A delicious combination of toppings and melted cheese.</p>
-        <div class="price">UGX 30,000</div>
-      </div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate cake">
-      <div class="menu-info">
-        <h3>Chocolate Cake</h3>
-        <p>A rich, soft and irresistible chocolate dessert.</p>
-        <div class="price">UGX 12,000</div>
-      </div>
-    </div>
-
-  </div>
-
-</section>
+<div class="page" id="p-menu">
+<section class="top"><h1>Our menu</h1><p>Prices are in Uganda shillings.</p></section>
+<section><h2>Breakfast</h2><div class="grid">
+<article class="dish"><span class="plate">🫓</span><div><h3>Rolex</h3><p>Two eggs, tomato and cabbage.</p><b>UGX 6,000</b></div></article>
+<article class="dish"><span class="plate">🥣</span><div><h3>Katogo</h3><p>Matooke cooked with beans or offals.</p><b>UGX 10,000</b></div></article>
+<article class="dish"><span class="plate">☕</span><div><h3>African tea</h3><p>Milk tea with ginger.</p><b>UGX 3,000</b></div></article>
+</div></section>
+<section><h2>Mains</h2><div class="grid">
+<article class="dish"><span class="plate">🍌</span><div><h3>Chicken luwombo</h3><p>Served with matooke and rice.</p><b>UGX 25,000</b></div></article>
+<article class="dish"><span class="plate">🥩</span><div><h3>Beef stew</h3><p>With posho or rice.</p><b>UGX 18,000</b></div></article>
+<article class="dish"><span class="plate">🐟</span><div><h3>Whole tilapia</h3><p>Fried, with chips and salad.</p><b>UGX 30,000</b></div></article>
+<article class="dish"><span class="plate">🥜</span><div><h3>Groundnut sauce</h3><p>With sweet potatoes and greens.</p><b>UGX 14,000</b></div></article>
+</div></section>
+<section><h2>Drinks</h2><div class="grid">
+<article class="dish"><span class="plate">🥭</span><div><h3>Fresh juice</h3><p>Mango, passion or pineapple.</p><b>UGX 5,000</b></div></article>
+<article class="dish"><span class="plate">🥤</span><div><h3>Soda</h3><p>Chilled, 500 ml.</p><b>UGX 2,500</b></div></article>
+</div></section>
+</div>
 
 <!-- ABOUT -->
-
-<section class="about" id="about">
-
-  <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85" alt="Kitchen preparation">
-
-  <div>
-
-    <span class="eyebrow">Our Story</span>
-
-    <h2>More Than Just A Meal</h2>
-
-    <p>
-      Welcome to Alicia's Kitchen, where great food meets
-      a passion for bringing people together.
-    </p>
-
-    <p>
-      We believe that every meal should be memorable.
-      That's why we focus on delicious flavours, quality
-      ingredients and creating an enjoyable dining experience.
-    </p>
-
-    <p>
-      Whether you're stopping by for a quick bite or sharing
-      a meal with loved ones, there's always a place for you
-      at Alicia's Kitchen.
-    </p>
-
-  </div>
-
-</section>
+<div class="page" id="p-about">
+<section class="top"><h1>Our story</h1><p>A small kitchen with a big pot.</p></section>
+<section class="prose"><p>Alicia’s Kitchen began with a simple idea: everyone deserves a proper home-cooked meal, even on a busy day. Replace this paragraph with how Alicia started, who taught her to cook and what she is proudest of.</p>
+<h2>What we promise</h2><p>Fresh ingredients from local markets, generous portions and a warm welcome.</p></section>
+</div>
 
 <!-- GALLERY -->
-
-<section>
-
-  <div class="section-heading">
-
-    <span class="eyebrow">A feast for the eyes</span>
-
-    <h2>From Our Kitchen</h2>
-
-    <p>Good food deserves to be celebrated.</p>
-
-  </div>
-
-  <div class="gallery-grid">
-
-    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Delicious meal">
-
-    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80" alt="Fresh food">
-
-    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Healthy meal">
-
-    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Food platter">
-
-    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80" alt="Fresh ingredients">
-
-    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza">
-
-  </div>
-
+<div class="page" id="p-gallery">
+<section class="top"><h1>Gallery</h1><p>A look at what comes out of our kitchen.</p></section>
+<section class="gallery">
+<figure><img src="images/photo1.jpg" alt="Luwombo" onerror="this.remove()"><figcaption>Luwombo</figcaption></figure>
+<figure><img src="images/photo2.jpg" alt="Rolex" onerror="this.remove()"><figcaption>Rolex</figcaption></figure>
+<figure><img src="images/photo3.jpg" alt="Tilapia" onerror="this.remove()"><figcaption>Tilapia</figcaption></figure>
+<figure><img src="images/photo4.jpg" alt="Our dining room" onerror="this.remove()"><figcaption>Our dining room</figcaption></figure>
+<figure><img src="images/photo5.jpg" alt="Fresh juice" onerror="this.remove()"><figcaption>Fresh juice</figcaption></figure>
+<figure><img src="images/photo6.jpg" alt="The team" onerror="this.remove()"><figcaption>The team</figcaption></figure>
 </section>
+</div>
+
+<!-- RESERVATIONS -->
+<div class="page" id="p-reservations">
+<section class="top"><h1>Book a table</h1><p>Fill this in and send it to us on WhatsApp. We reply to confirm.</p></section>
+<section><form id="book">
+<label>Your name<input name="Name" required></label>
+<label>Date<input type="date" name="Date" required></label>
+<label>Time<input type="time" name="Time" required></label>
+<label>Number of guests<input type="number" name="Guests" min="1" max="30" value="2" required></label>
+<label>Anything we should know?<textarea name="Notes" rows="3"></textarea></label>
+<button class="btn">Send booking on WhatsApp</button>
+</form></section>
+</div>
 
 <!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-  <span class="eyebrow">We'd love to hear from you</span>
-
-  <h2>Come Hungry, Leave Happy.</h2>
-
-  <p>
-    Have a question or want to place an order?<br>
-    Get in touch with Alicia's Kitchen today.
-  </p>
-
-  <div class="contact-details">
-
-    <p>📍 Location: [Add Restaurant Location]</p>
-
-    <p>📞 Phone: [Add Phone Number]</p>
-
-    <p>🕒 Opening Hours: [Add Opening Hours]</p>
-
-  </div>
-
-  <a href="https://wa.me/256700000000"
-     class="order-btn"
-     target="_blank"
-     rel="noopener">
-
-     Order on WhatsApp →
-
-  </a>
-
+<div class="page" id="p-contact">
+<section class="top"><h1>Contact us</h1><p>Call, message or walk in.</p></section>
+<section class="split">
+<div class="prose"><h2>Talk to us</h2>
+<p><a href="tel:+256700000000">+256 700 000 000</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+<p><a class="btn" data-wa="Hello Alicia’s Kitchen!">Chat on WhatsApp</a></p></div>
+<iframe title="Map to Alicia’s Kitchen" src="https://maps.google.com/maps?q=Kampala,Uganda&output=embed" loading="lazy"></iframe>
 </section>
+</div>
 
-<!-- FOOTER -->
-
+</main>
 <footer>
-
-  <strong>Alicia's Kitchen.</strong>
-
-  <p>Good Food. Beautiful Moments.</p>
-
-  <p style="margin-top:15px;">
-    © 2026 Alicia's Kitchen. All Rights Reserved.
-  </p>
-
+<div><h3>Alicia’s Kitchen</h3><p>Food cooked the way home does it.</p></div>
+<div><h3>Open</h3><p>Monday to Saturday, 8am to 10pm<br>Sunday, 11am to 9pm</p></div>
+<div><h3>Find us</h3><p>Your street, your town<br><a href="tel:+256700000000">+256 700 000 000</a></p></div>
 </footer>
+<script>
+// Change this to the restaurant's WhatsApp number (country code, no + or spaces)
+const WHATSAPP = "256700000000";
+const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const toggle = document.getElementById("toggle");
+toggle.onclick = () => toggle.setAttribute("aria-expanded", document.querySelector("nav").classList.toggle("open"));
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
 
+document.getElementById("book").onsubmit = e => {
+  e.preventDefault();
+  const lines = [...new FormData(e.target)].map(([k, v]) => `${k}: ${v}`);
+  location.href = wa("Table booking\n" + lines.join("\n"));
+};
+
+// Shows one page at a time
+function show() {
+  let name = location.hash.slice(1) || "home";
+  if (!document.getElementById("p-" + (name === "home" ? "index" : name))) name = "home";
+  const id = "p-" + (name === "home" ? "index" : name);
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === id));
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelector("nav").classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
 </body>
 </html>
